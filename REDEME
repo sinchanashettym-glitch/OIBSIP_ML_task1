@@ -1,0 +1,92 @@
+# 🌸 Iris Dataset - Exploratory Data Analysis (EDA)
+
+## 📌 Overview
+This project is part of the **Infobyte Internship (Task 1)**.  
+The Iris dataset is one of the most famous datasets in machine learning, consisting of **150 samples** of iris flowers, with 4 features each:
+- Sepal Length
+- Sepal Width
+- Petal Length
+- Petal Width  
+
+The flowers belong to **3 species**:
+- Iris-setosa
+- Iris-versicolor
+- Iris-virginica  
+
+The goal of this task is to **perform Exploratory Data Analysis (EDA)** and visualize patterns in the dataset.
+
+---
+
+## ⚙️ Technologies Used
+- Python 🐍  
+- Pandas  
+- Matplotlib  
+- Seaborn  
+- Scikit-learn  
+
+---
+
+## 📂 Dataset
+- The dataset is loaded using `sklearn.datasets.load_iris` (no file required).  
+- Alternatively, you can use `iris.xlsx` if you have the dataset locally.
+
+---
+
+## 🚀 Steps Performed
+1. **Load the Dataset**
+   - Using `sklearn.datasets.load_iris`.
+   - Converted into a Pandas DataFrame.
+
+2. **Data Exploration**
+   - Displayed first rows (`head()`).
+   - Checked data info, summary statistics, and null values.
+
+3. **Visualizations**
+   - **Pairplot**: Relationships between features.
+   - **Heatmap**: Correlation between numerical features.
+   - **Boxplot**: Distribution of all features.
+   - **Histogram**: Distribution of individual features.
+   - **Violin plots** for feature distributions by species.
+
+---
+
+## 📊 Code
+
+```python
+# Task 1: Exploratory Data Analysis on Iris Dataset
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+
+# Load dataset directly from sklearn
+iris = load_iris(as_frame=True)
+df = iris.frame
+df['Species'] = df['target'].map(dict(enumerate(iris.target_names)))
+
+# Show first rows
+print(df.head())
+
+# ------------------- EDA ------------------- #
+
+# Pairplot
+sns.pairplot(df, hue="Species", diag_kind="kde")
+plt.show()
+
+# Correlation heatmap
+plt.figure(figsize=(8,6))
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
+plt.title("Correlation Heatmap")
+plt.show()
+
+# Boxplot
+plt.figure(figsize=(10,6))
+sns.boxplot(data=df)
+plt.title("Boxplot of Features")
+plt.show()
+
+# Histogram of all features
+df.hist(figsize=(12, 8), bins=15, edgecolor="black")
+plt.suptitle("Feature Distributions")
+plt.show()
